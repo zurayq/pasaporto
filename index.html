@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassPort Power — Explore Global Visa Access</title>
+  <meta name="description"
+    content="Discover where your passport can take you. Explore visa-free access, on-arrival, and eVisa requirements for every passport on an interactive 3D globe." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════ LANDING PAGE ══════════════════════════ -->
+  <div id="landing-page">
+
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-icon">🌍</span>
+        <div class="logo-text">Passport<span>Power</span></div>
+      </div>
+      <div class="header-tagline">Visa access for every passport on Earth</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-eyebrow">195 Passports · 195 Destinations</div>
+      <h1>How powerful is<br />your passport?</h1>
+      <p>Select your passport to explore visa-free access, on-arrival entry, and eVisa requirements on an interactive 3D
+        globe.</p>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search country or passport…" autocomplete="off"
+          spellcheck="false" />
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <span id="result-count"><strong>195</strong> passports</span>
+      <button class="sort-btn" id="sort-toggle" title="Sort order">
+        ↕ Visa-Free Count
+      </button>
+    </div>
+
+    <main class="passport-grid" id="passport-grid" role="list" aria-label="Passport cards">
+      <!-- Rendered by landing.js -->
+    </main>
+
+  </div>
+
+  <!-- ══════════════════════════ GLOBE PAGE ══════════════════════════════ -->
+  <div id="globe-page" role="main" aria-label="Globe visa explorer">
+
+    <!-- Loading overlay -->
+    <div class="globe-loading" id="globe-loading">
+      <div class="loader-ring"></div>
+      <p class="loader-text">Loading visa map…</p>
+    </div>
+
+    <!-- Top bar -->
+    <div class="globe-topbar">
+      <button class="back-btn" id="back-btn" aria-label="Back to passport list">
+        ← Back
+      </button>
+      <div class="globe-passport-info">
+        <span class="globe-flag" id="globe-flag"></span>
+        <div>
+          <div class="globe-country-name" id="globe-country-name"></div>
+          <div class="globe-country-sub" id="globe-country-sub"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat-chip stat-vf">
+        <div class="stat-dot"></div>
+        <span class="count" id="stat-vf">0</span> Visa- Free
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-chip stat-oa">
+        <div class="stat-dot"></div>
+        <span class="count" id="stat-oa">0</span> On- Arrival
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-chip stat-ev">
+        <div class="stat-dot"></div>
+        <span class="count" id="stat-ev">0</span> eVisa
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-chip stat-rq">
+        <div class="stat-dot"></div>
+        <span class="count" id="stat-rq">0</span> Visa Required
+      </div>
+    </div>
+
+    <!-- 3D Globe Canvas -->
+    <canvas id="globe-canvas"></canvas>
+
+    <!-- Tooltip -->
+    <div id="globe-tooltip" role="tooltip" aria-live="polite">
+      <div class="tooltip-country" id="tooltip-country"></div>
+      <div id="tooltip-status" class="tooltip-status"></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="globe-legend" aria-label="Visa status legend">
+      <div class="legend-title">Visa Status</div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#22d3a5;box-shadow:0 0 6px #22d3a5"></div>
+        Visa-Free
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#38bdf8;box-shadow:0 0 6px #38bdf8"></div>
+        On-Arrival
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#facc15;box-shadow:0 0 6px #facc15"></div>
+        eVisa
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#f87171;box-shadow:0 0 6px #f87171"></div>
+        Visa Required
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#6d7fa0"></div>
+        Home / No Data
+      </div>
+    </div>
+
+    <!-- Detail panel -->
+    <aside class="detail-panel" id="detail-panel" aria-label="Country detail">
+      <button class="panel-close" id="panel-close" aria-label="Close panel">✕</button>
+      <div id="panel-content">
+        <!-- Filled by globe.js -->
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ═══════════════ SCRIPTS ═══════════════ -->
+  <script src="data/passports.js"></script>
+  <script src="data/visa_data.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/earcut@2/dist/earcut.min.js"></script>
+  <script src="js/globe.js"></script>
+
+</body>
+
+</html>
